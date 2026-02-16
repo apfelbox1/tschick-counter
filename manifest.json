@@ -1,0 +1,11 @@
+{
+  "name": "Tschick Counter",
+  "short_name": "Tschick",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "icons": [
+    { "src": "icons/app_icon.png", "sizes": "any", "type": "image/png" }
+  ]
+}

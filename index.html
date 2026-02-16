@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0f14" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="icons/app_icon.png" />
+    <link rel="apple-touch-icon" href="icons/app_icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Tschick Counter</title>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div>
+                <div class="title"><img class="title-icon" src="icons/tschick_icon.png" alt="" aria-hidden="true" />TSCHICK COUNTER</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tab-view active" id="view-home" data-view="home">
+            <div class="home-wrap">
+                <div class="label">Heute</div>
+                <div class="home-meter">
+                    <svg class="home-arc" viewBox="0 0 320 180" aria-hidden="true">
+                        <path id="counterArcTrack" d="M 30 150 A 130 130 0 0 1 290 150"></path>
+                        <path id="counterArcProgress" d="M 30 150 A 130 130 0 0 1 290 150"></path>
+                    </svg>
+                    <div class="meter-content">
+                        <div class="big-number" id="countToday">0</div>
+                        <div class="micro" id="homeAvgText">Durchschnitt letzte Woche: 0.0</div>
+                        <div class="micro" id="sinceLastText">Seit letzter Tschick: —</div>
+                    </div>
+                </div>
+
+                <div class="home-controls">
+                    <button class="btn minus" id="btnMinus" aria-label="Minus">–</button>
+                    <button class="btn plus" id="btnPlus" aria-label="Plus">+</button>
+                </div>
+
+                <div class="hint">Long-Press auf +/– für ±5</div>
+
+                <section class="home-summary card">
+                    <div class="summary-item">
+                        <div class="k">Heute</div>
+                        <div class="v" id="homeToday">0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="k">Woche</div>
+                        <div class="v" id="homeWeek">0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="k">Monat</div>
+                        <div class="v" id="homeMonth">0</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="k">Gesamt</div>
+                        <div class="v" id="homeTotal">0</div>
+                    </div>
+                </section>
+
+                <section class="home-cost card">
+                    <div class="k">Kosten gesamt</div>
+                    <div class="v" id="homeCostText">0,00 €</div>
+                </section>
+            </div>
+        </section>
+
+        <section class="tab-view" id="view-stats" data-view="stats">
+            <section class="card">
+                <h2>Statistiken</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="k">7 Tage</div>
+                        <div class="v" id="sum7">0</div>
+                        <div class="m" id="avg7">Ø 0/Tag</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">30 Tage</div>
+                        <div class="v" id="sum30">0</div>
+                        <div class="m" id="avg30">Ø 0/Tag</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">Peak-Day</div>
+                        <div class="v" id="peak">0</div>
+                        <div class="m" id="peakDate">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">Streak</div>
+                        <div class="v" id="streak">0</div>
+                        <div class="m">Tage ≤ Ziel</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">Längste Pause</div>
+                        <div class="v" id="longestPause">—</div>
+                        <div class="m" id="longestPauseMeta">ohne Tschick</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Durchschnitt (letzte Woche Mo–So)</h2>
+                <div class="progress-wrap">
+                    <div class="label-row">
+                        <span>Heute vs. Durchschnitt</span>
+                        <span id="goalText">0 / 0</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="goalBar"></div>
+                    </div>
+                    <div class="micro" id="goalHint"></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Level</h2>
+                <div class="level-wrap">
+                    <div class="label-row">
+                        <span>Aktuelles Level</span>
+                        <span id="levelText">1</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="xpBar"></div>
+                    </div>
+                    <div class="micro" id="xpHint"></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Letzte 14 Tage</h2>
+                <canvas id="chart" width="640" height="220" aria-label="Chart"></canvas>
+                <div class="micro" id="chartNote"></div>
+            </section>
+
+            <section class="card">
+                <h2>Analyse Highlights</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="k">Meiste an einem Tag</div>
+                        <div class="v" id="mostDayCount">—</div>
+                        <div class="m" id="mostDayDate">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">Wenigste an einem Tag</div>
+                        <div class="v" id="leastDayCount">—</div>
+                        <div class="m" id="leastDayDate">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">Top-Wochentag</div>
+                        <div class="v" id="topWeekday">—</div>
+                        <div class="m" id="topWeekdayAvg">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">Top-Tageszeit</div>
+                        <div class="v" id="topDaypart">—</div>
+                        <div class="m" id="topDaypartMeta">—</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Wochentag-Verteilung (Balken)</h2>
+                <div class="bar-list" id="weekdayBars"></div>
+            </section>
+
+            <section class="card">
+                <h2>Tageszeit-Verteilung (Balken)</h2>
+                <div class="bar-list" id="daypartBars"></div>
+            </section>
+        </section>
+
+        <section class="tab-view" id="view-badges" data-view="badges">
+            <section class="card">
+                <h2>Badges</h2>
+                <div class="badges" id="badges"></div>
+                <div class="micro">Badges werden lokal freigeschaltet – keine Cloud.</div>
+            </section>
+        </section>
+
+        <section class="tab-view" id="view-settings" data-view="settings">
+            <section class="card">
+                <h2>Einstellungen</h2>
+
+                <label class="field">
+                    <span>Tägliches Ziel (≤)</span>
+                    <input type="number" id="goalInput" min="0" step="1" />
+                </label>
+
+                <label class="field">
+                    <span>Gamification</span>
+                    <select id="modeInput">
+                        <option value="balanced">Balanced</option>
+                        <option value="hardcore">Hardcore (mehr XP fürs Reduzieren)</option>
+                        <option value="off">Aus</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Preis pro Packung (€)</span>
+                    <input type="number" id="packPriceInput" min="0" step="0.01" />
+                </label>
+
+                <label class="field">
+                    <span>Zigaretten pro Packung</span>
+                    <input type="number" id="cigsPerPackInput" min="1" step="1" />
+                </label>
+
+                <button class="btn primary" id="btnSaveSettings">Speichern</button>
+            </section>
+
+            <section class="card">
+                <h2>Quick Actions</h2>
+                <div class="actions">
+                    <button class="secondary" id="btnUndo">Undo</button>
+                    <button class="secondary" id="btnSet">Heute setzen…</button>
+                    <button class="danger" id="btnReset">Reset…</button>
+                </div>
+                <div class="micro" id="undoHint"></div>
+            </section>
+
+            <section class="card">
+                <h2>Export / Import</h2>
+                <div class="actions">
+                    <button class="secondary" id="btnExport">Export (JSON)</button>
+                    <label class="btn primary file">
+                        Import (JSON)
+                        <input type="file" id="importFile" accept="application/json" />
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>Backup-Text</span>
+                    <textarea id="backupText" rows="6" spellcheck="false"></textarea>
+                </label>
+
+                <button class="btn primary" id="btnImportText">Aus Text importieren</button>
+            </section>
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Hauptnavigation">
+        <button class="tab active" data-tab="home" aria-label="Hauptseite">Hauptseite</button>
+        <button class="tab" data-tab="stats" aria-label="Statistik">Statistik</button>
+        <button class="tab" data-tab="badges" aria-label="Badges">Badges</button>
+        <button class="tab" data-tab="settings" aria-label="Einstellungen">Einstellungen</button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
